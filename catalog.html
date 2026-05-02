@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог - ЗооМаркет</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo"><a href="index.html">🐾 <span>ЗооМаркет</span></a></div>
+            <div class="header-contacts"><i class="fas fa-phone-alt"></i> +375 (29) 123-45-67</div>
+            <div class="header-icons">
+                <div class="user-icon" id="userIcon"><i class="fas fa-user"></i><span id="userNameDisplay"></span></div>
+                <div class="cart-icon" id="cartIcon"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span></div>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="container nav-container">
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html" class="active">Каталог</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="delivery.html">Доставка</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+                <div class="search-box"><input type="text" placeholder="Поиск..." id="searchInput"><button id="searchBtn"><i class="fas fa-search"></i></button></div>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <div class="container breadcrumb"><a href="index.html">Главная</a> / <span>Каталог</span></div>
+        <div class="container catalog-header"><h1>🐱 Весь каталог</h1></div>
+        <div class="container products-grid" id="productsGrid"><div class="loading">Загрузка...</div></div>
+    </main>
+    <div id="cartModal" class="cart-modal"><div class="cart-modal-content"><span class="close-cart">&times;</span><h2>Корзина</h2><div id="cartItemsList"></div><div class="cart-total">Итого: <span id="cartTotalPrice">0.00</span> руб.</div><button id="checkoutBtn" class="btn-primary">Оформить</button></div></div>
+    <div id="authModal" class="auth-modal"><div class="auth-modal-content"><span class="close-auth">&times;</span><div class="auth-tabs"><button class="tab-btn active" data-tab="login">Вход</button><button class="tab-btn" data-tab="register">Регистрация</button></div><div id="loginForm" class="auth-form active"><h3>Вход</h3><input type="email" id="loginEmail" placeholder="Email"><input type="password" id="loginPassword" placeholder="Пароль"><button id="loginBtn" class="btn-primary">Войти</button></div><div id="registerForm" class="auth-form"><h3>Регистрация</h3><input type="text" id="regName" placeholder="Имя"><input type="email" id="regEmail" placeholder="Email"><input type="password" id="regPassword" placeholder="Пароль"><button id="registerBtn" class="btn-primary">Зарегистрироваться</button></div></div></div>
+    <div id="profileModal" class="profile-modal"><div class="profile-modal-content"><span class="close-profile">&times;</span><h2>Личный кабинет</h2><div id="profileInfo"></div><button id="logoutBtn" class="btn-outline">Выйти</button></div></div>
+    <footer class="footer"><div class="container footer-container"><div class="footer-col"><h4>ЗооМаркет</h4><p>Забота о питомцах</p></div></div><div class="footer-bottom"><p>&copy; 2025 ЗооМаркет</p></div></footer>
+    <script src="script.js"></script>
+</body>
+</html>

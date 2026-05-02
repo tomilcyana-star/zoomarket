@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ЗооМаркет | Корм для кошек и котов</title>
+    <!-- Подключение CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome 5 (иконки) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- ШАПКА САЙТА -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html">🐾 <span>ЗооМаркет</span></a>
+            </div>
+            <div class="header-contacts">
+                <i class="fas fa-phone-alt"></i> +375 (29) 123-45-67
+                <span class="work-time"> <i class="far fa-clock"></i> 09:00 – 21:00</span>
+            </div>
+            <div class="header-icons">
+                <div class="user-icon" id="userIcon">
+                    <i class="fas fa-user"></i>
+                    <span id="userNameDisplay"></span>
+                </div>
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <nav class="navbar" id="navbar">
+            <div class="container nav-container">
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="delivery.html">Доставка</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+                <div class="search-box">
+                    <input type="text" placeholder="Поиск корма..." id="searchInput">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Хлебные крошки -->
+        <div class="container breadcrumb">
+            <a href="index.html">Главная</a> / 
+            <span>Корм для кошек и котов</span>
+        </div>
+
+        <!-- Заголовок страницы -->
+        <div class="container catalog-header">
+            <h1>🍽️ Корм для кошек и котов</h1>
+            <div class="sort-panel">
+                <span>Сортировать:</span>
+                <select id="sortSelect">
+                    <option value="popular">По популярности</option>
+                    <option value="priceAsc">Цена: по возрастанию</option>
+                    <option value="priceDesc">Цена: по убыванию</option>
+                    <option value="name">По названию</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Сетка карточек товаров -->
+        <div class="container products-grid" id="productsGrid">
+            <!-- Карточки будут динамически загружены из JS -->
+            <div class="loading">Загрузка вкусного корма 🐱...</div>
+        </div>
+
+        <!-- Блок "Популярные производители" -->
+        <section class="brands-section">
+            <div class="container">
+                <h2>Популярные производители кормов для кошек</h2>
+                <div class="brands-list">
+                    <span>Acana</span> <span>Orijen</span> <span>GO!</span> <span>Grandorf</span>
+                    <span>Farmina N&D</span> <span>Royal Canin</span> <span>Hill's</span>
+                    <span>Purina Pro Plan</span> <span>Brit Premium</span> <span>Bosch</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Информационный блок: советы по кормлению -->
+        <section class="info-block">
+            <div class="container">
+                <h3><i class="fas fa-info-circle"></i> Что следует знать, перед тем как купить корм для кошек</h3>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <i class="fas fa-weight-hanging"></i>
+                        <h4>Сколько давать в день?</h4>
+                        <p>Для кота весом 3 кг — ≈35 г, 4 кг — 45 г, 5 кг — 55 г. Больше 6 кг — 12 г на 1 кг веса.</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h4>Корма в месяц</h4>
+                        <p>Пример: кот 3 кг съедает ≈1050 г в месяц (35 г × 30 дней).</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-medal"></i>
+                        <h4>Классы кормов</h4>
+                        <p>Премиум, Супер-премиум, Холистик. Выбирайте без красителей и с высоким содержанием мяса.</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-truck"></i>
+                        <h4>Доставка по Беларуси</h4>
+                        <p>Бесплатно от 99 руб. (Минск) / от 190 руб. (другие города). Есть самовывоз.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок корзина (модальное окно) -->
+        <div id="cartModal" class="cart-modal">
+            <div class="cart-modal-content">
+                <span class="close-cart">&times;</span>
+                <h2><i class="fas fa-shopping-cart"></i> Корзина</h2>
+                <div id="cartItemsList" class="cart-items"></div>
+                <div class="cart-total">Итого: <span id="cartTotalPrice">0.00</span> руб.</div>
+                <button id="checkoutBtn" class="btn-primary">Оформить заказ</button>
+            </div>
+        </div>
+
+        <!-- Модальное окно авторизации -->
+        <div id="authModal" class="auth-modal">
+            <div class="auth-modal-content">
+                <span class="close-auth">&times;</span>
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login">Вход</button>
+                    <button class="tab-btn" data-tab="register">Регистрация</button>
+                </div>
+                <div id="loginForm" class="auth-form active">
+                    <h3>Вход в личный кабинет</h3>
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Пароль" required>
+                    <button id="loginBtn" class="btn-primary">Войти</button>
+                    <p class="auth-hint">Тестовый вход: demo@mail.ru / 123456</p>
+                </div>
+                <div id="registerForm" class="auth-form">
+                    <h3>Регистрация</h3>
+                    <input type="text" id="regName" placeholder="Ваше имя" required>
+                    <input type="email" id="regEmail" placeholder="Email" required>
+                    <input type="tel" id="regPhone" placeholder="Телефон">
+                    <input type="password" id="regPassword" placeholder="Пароль (мин. 6 символов)" required>
+                    <button id="registerBtn" class="btn-primary">Зарегистрироваться</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно личного кабинета -->
+        <div id="profileModal" class="profile-modal">
+            <div class="profile-modal-content">
+                <span class="close-profile">&times;</span>
+                <h2><i class="fas fa-user-circle"></i> Личный кабинет</h2>
+                <div id="profileInfo" class="profile-info"></div>
+                <div id="orderHistory" class="order-history">
+                    <h3>История заказов</h3>
+                    <div id="ordersList"></div>
+                </div>
+                <button id="logoutBtn" class="btn-outline">Выйти из аккаунта</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h4>ЗооМаркет</h4>
+                <p>Забота о ваших питомцах с 2020 года. Только качественные корма и аксессуары.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <p><i class="fas fa-phone"></i> +375 (29) 123-45-67</p>
+                <p><i class="fas fa-envelope"></i> info@zoomarket.by</p>
+                <p><i class="fab fa-instagram"></i> @zoomarket_by</p>
+            </div>
+            <div class="footer-col">
+                <h4>Магазины в Минске</h4>
+                <p>ул. Притыцкого, 101а</p>
+                <p>пр-т Независимости, 44</p>
+                <p>пр-т Независимости 168/1</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ЗооМаркет. Все права защищены. С любовью к кошкам 🐈</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
